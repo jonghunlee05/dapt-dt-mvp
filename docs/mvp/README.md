@@ -8,6 +8,7 @@ This folder contains implementation-facing MVP decisions, demo scripts, and acce
 | --- | --- | --- |
 | DAPT-MVP-001 | [First Supported Domain and Demo Scenario](./DAPT-MVP-001-domain-and-demo.md) | Approved |
 | DAPT-MVP-002 | [Golden Battery Paper Benchmark Set](./DAPT-MVP-002-golden-benchmark.md) | Ready for pipeline development |
+| DAPT-MVP-003 | [Backend Skeleton, Database, and Local Dev Stack](./DAPT-MVP-003-backend-skeleton.md) | Ready for service implementation |
 
 ## Current MVP Scope
 
