@@ -1,0 +1,54 @@
+{
+  "paper_id": "BATT-008",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-008.pdf",
+  "materials": [
+    { "name": "LiMn1.9Ni0.1O3.99S0.01", "role": "cathode_active_material", "field_state": "extracted" },
+    { "name": "nickel and sulfur dopants", "role": "composition_modifier", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion half-cell",
+    "format": { "value": "Li/Li+/LMNOS cell", "field_state": "extracted" },
+    "voltage_window": { "value": "3.5-4.8", "unit": "V", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "synthesize Ni/S co-doped LiMn2O4 spinel", "field_state": "extracted" },
+    { "name": "cycle at C/10 through high C-rates", "field_state": "extracted" },
+    { "name": "run long cycling at 5C", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "specific discharge capacity", "method": "rate cycling", "field_state": "extracted" },
+    { "name": "capacity retention", "method": "650-cycle test at 5C", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "specific_discharge_capacity",
+      "value": 136.8,
+      "unit": "mAh/g",
+      "context": "LiMn1.9Ni0.1O3.99S0.01 at C/10",
+      "evidence": "first discharge capacity ... is 136.8 mAh g-1 (C/10)."
+    },
+    {
+      "metric": "capacity_retention",
+      "value": 80.6,
+      "unit": "percent",
+      "context": "after 650 cycles at 5C",
+      "evidence": "declines to 94.5 mAh g-1 after 650 cycles. Thus, the total capacity retention ... is 80.6%."
+    },
+    {
+      "metric": "voltage_window",
+      "value": "3.5-4.8",
+      "unit": "V",
+      "context": "cyclic voltammetry and cell test range",
+      "evidence": "measured at room temperature in the range from 3.5 to 4.8 V."
+    }
+  ],
+  "assumptions": [
+    { "field": "primary_material", "value": "LMN1OS", "reason": "paper reports several Ni/S substitution levels; LMN1OS has the clearest long-cycle target" }
+  ],
+  "unsupported_reasons": []
+}
+

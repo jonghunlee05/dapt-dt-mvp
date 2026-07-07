@@ -1,0 +1,54 @@
+{
+  "paper_id": "BATT-006",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-006.pdf",
+  "materials": [
+    { "name": "LiFePO4", "role": "cathode_active_material", "field_state": "extracted" },
+    { "name": "SO2-based non-flammable inorganic liquid electrolyte", "role": "electrolyte", "field_state": "extracted" },
+    { "name": "graphite", "role": "anode_active_material", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion half-cell and full-cell",
+    "format": { "value": "LFP half-cell and LFP||graphite cell", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "test LFP cathode in non-flammable inorganic liquid electrolyte", "field_state": "extracted" },
+    { "name": "vary voltage window and C-rate", "field_state": "extracted" },
+    { "name": "evaluate LFP||graphite electrochemical behavior", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "specific capacity", "method": "C-rate cycling", "field_state": "extracted" },
+    { "name": "coulombic efficiency", "method": "galvanostatic cycling", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "specific_capacity",
+      "value": 147,
+      "unit": "mAh/g",
+      "context": "1C",
+      "evidence": "LFP half-cells exhibit discharge capacities of 147, 111, and 75 mAh/g at 1, 4, 8 C rates."
+    },
+    {
+      "metric": "specific_capacity",
+      "value": 111,
+      "unit": "mAh/g",
+      "context": "4C",
+      "evidence": "LFP half-cells exhibit discharge capacities of 147, 111, and 75 mAh/g at 1, 4, 8 C rates."
+    },
+    {
+      "metric": "specific_capacity",
+      "value": 75,
+      "unit": "mAh/g",
+      "context": "8C",
+      "evidence": "LFP half-cells exhibit discharge capacities of 147, 111, and 75 mAh/g at 1, 4, 8 C rates."
+    }
+  ],
+  "assumptions": [
+    { "field": "primary_target", "value": "1C specific capacity", "reason": "multiple C-rate targets are available; 1C is the first benchmark target" }
+  ],
+  "unsupported_reasons": []
+}
+

@@ -1,0 +1,61 @@
+{
+  "paper_id": "BATT-015",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-015.pdf",
+  "materials": [
+    { "name": "NMC811", "role": "cathode_active_material", "field_state": "extracted" },
+    { "name": "graphite", "role": "anode_active_material", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion full-cell",
+    "format": { "value": "graphite/NMC811 full cell", "field_state": "extracted" },
+    "voltage_window": { "value": "2.5-4.2", "unit": "V", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "form full cells for three cycles at C/20", "field_state": "extracted" },
+    { "name": "age full cells with the CYC constant-current constant-voltage protocol at C/2", "field_state": "extracted" },
+    { "name": "compare upper cutoff voltages of 3.8, 4.2, and 4.3 V over 150 cycles", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "capacity retention", "method": "C/2 aging cycle capacity tracking", "field_state": "extracted" },
+    { "name": "capacity loss", "method": "post-aging diagnostic cycles", "field_state": "extracted" },
+    { "name": "cycling protocol", "method": "defined CYC, VH, and HVC aging protocols", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "capacity_retention",
+      "value": 94.5,
+      "unit": "percent",
+      "context": "CYC protocol, 2.5-4.2 V, after 150 cycles",
+      "evidence": "capacity retention over 150 cycles was 94.5% for the 4.2 V upper cutoff voltage."
+    },
+    {
+      "metric": "capacity_retention",
+      "value": 89.6,
+      "unit": "percent",
+      "context": "CYC protocol, 2.5-4.3 V, after 150 cycles",
+      "evidence": "increasing the UCV to 4.3 V results in poorer capacity retention of 89.6%."
+    },
+    {
+      "metric": "cycle_count",
+      "value": 150,
+      "unit": "cycles",
+      "context": "CYC aging protocol",
+      "evidence": "the number of cycles was constrained to 150 cycles."
+    },
+    {
+      "metric": "c_rate",
+      "value": "C/2",
+      "unit": "C-rate",
+      "context": "CYC aging protocol",
+      "evidence": "full cells were cycled at C/2 using a constant-current constant-voltage protocol."
+    }
+  ],
+  "assumptions": [
+    { "field": "primary_target_protocol", "value": "CYC 2.5-4.2 V", "reason": "chosen as the baseline high-voltage cycling case with explicit 150-cycle retention" }
+  ],
+  "unsupported_reasons": []
+}

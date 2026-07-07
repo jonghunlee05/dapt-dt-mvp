@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dapt.local/schema/battery_mvp/experiment_label.schema.json",
+  "title": "Battery MVP Experiment Label",
+  "type": "object",
+  "required": [
+    "paper_id",
+    "schema_version",
+    "label_status",
+    "support_status",
+    "experiment_type",
+    "source_pdf",
+    "materials",
+    "cell",
+    "process_steps",
+    "measurements",
+    "reported_results",
+    "assumptions",
+    "unsupported_reasons"
+  ],
+  "properties": {
+    "paper_id": { "type": "string" },
+    "schema_version": { "type": "string" },
+    "label_status": { "type": "string" },
+    "support_status": { "enum": ["supported", "unsupported"] },
+    "experiment_type": { "type": "string" },
+    "source_pdf": { "type": "string" },
+    "materials": { "type": "array" },
+    "cell": { "type": "object" },
+    "process_steps": { "type": "array" },
+    "measurements": { "type": "array" },
+    "reported_results": { "type": "array" },
+    "assumptions": { "type": "array" },
+    "unsupported_reasons": { "type": "array" }
+  }
+}
+

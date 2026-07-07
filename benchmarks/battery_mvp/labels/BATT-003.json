@@ -1,0 +1,54 @@
+{
+  "paper_id": "BATT-003",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-003.pdf",
+  "materials": [
+    { "name": "LiNi0.8Co0.1Mn0.1O2", "role": "cathode_active_material", "field_state": "extracted" },
+    { "name": "NCMO precursor synthesized at 220 degC", "role": "process_variable", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion half-cell",
+    "format": { "value": "coin cell vs lithium", "field_state": "inferred" },
+    "voltage_window": { "value": "3.0-4.3", "unit": "V", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "synthesize NCMO precursor at varied hydrothermal temperatures", "field_state": "extracted" },
+    { "name": "calcine with lithium source to prepare LNCMO cathode", "field_state": "extracted" },
+    { "name": "cycle electrodes between 3.0 and 4.3 V", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "specific discharge capacity", "method": "charge/discharge cycling", "field_state": "extracted" },
+    { "name": "capacity retention", "method": "50-cycle cycling test", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "specific_discharge_capacity",
+      "value": 141,
+      "unit": "mAh/g",
+      "context": "cathode from 220 degC precursor",
+      "evidence": "precursor of 220 degC shows the highest discharge-specific capacity (141 mAh g-1)."
+    },
+    {
+      "metric": "capacity_retention",
+      "value": 81.94,
+      "unit": "percent",
+      "context": "after 50 charge/discharge cycles",
+      "evidence": "specific capacity retention of 81.94% after charge/discharge cycling for 50 times."
+    },
+    {
+      "metric": "voltage_window",
+      "value": "3.0-4.3",
+      "unit": "V",
+      "context": "cycling test",
+      "evidence": "electrodes were tested between 3.0 and 4.3 V."
+    }
+  ],
+  "assumptions": [
+    { "field": "electrolyte", "value": "unknown", "reason": "not normalized in seed label" }
+  ],
+  "unsupported_reasons": []
+}
+

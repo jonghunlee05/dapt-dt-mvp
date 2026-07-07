@@ -1,0 +1,62 @@
+{
+  "paper_id": "BATT-013",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-013.pdf",
+  "materials": [
+    { "name": "Li4Ti5O12", "role": "anode_active_material", "field_state": "extracted" },
+    { "name": "hard carbon", "role": "anode_active_material", "field_state": "extracted" },
+    { "name": "LiCoO2", "role": "cathode_active_material", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion full-cell",
+    "format": { "value": "LiCoO2 cathode with physically mixed LTO-hard-carbon anode", "field_state": "extracted" },
+    "voltage_window": { "value": "up to 3.5", "unit": "V", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "physically mix Li4Ti5O12 and hard carbon anode materials", "field_state": "extracted" },
+    { "name": "assemble LiCoO2 full cells with mixed anodes", "field_state": "extracted" },
+    { "name": "cycle full cells at 100 mA/g", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "specific capacity", "method": "full-cell charge-discharge cycling", "field_state": "extracted" },
+    { "name": "cycle stability", "method": "500-cycle full-cell cycling", "field_state": "extracted" },
+    { "name": "rate capability", "method": "high-rate anode testing", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "specific_capacity",
+      "value": 55,
+      "unit": "mAh/g",
+      "context": "LCO/LTO-HC 50-50 full cell at 100 mA/g",
+      "evidence": "the LTO-HC 50-50 and LCO-based full cell has the highest specific capacity of 55 mAh/g."
+    },
+    {
+      "metric": "cycle_count",
+      "value": 500,
+      "unit": "cycles",
+      "context": "LCO/LTO-HC 50-50 full-cell stability",
+      "evidence": "the full cell is highly stable up to 500 cycles without any capacity fading."
+    },
+    {
+      "metric": "current_density",
+      "value": 100,
+      "unit": "mA/g",
+      "context": "full-cell cycling stability test",
+      "evidence": "the full cells were also tested at a high current density of 100 mA/g for cycling stability."
+    },
+    {
+      "metric": "rate_capacity",
+      "value": 130,
+      "unit": "mAh/g",
+      "context": "LTO-HC 50-50 mixed anode at 20C",
+      "evidence": "the LTO-HC 50-50 mixture anode exhibits a specific capacity of 130 mAh/g at 20C."
+    }
+  ],
+  "assumptions": [
+    { "field": "primary_target_variant", "value": "LTO-HC 50-50 full cell", "reason": "paper identifies this full cell as the highest specific-capacity stable full-cell example" }
+  ],
+  "unsupported_reasons": []
+}

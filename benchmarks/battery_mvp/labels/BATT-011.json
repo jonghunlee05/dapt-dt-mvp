@@ -1,0 +1,64 @@
+{
+  "paper_id": "BATT-011",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-011.pdf",
+  "materials": [
+    { "name": "silicon flakes", "role": "anode_active_material", "field_state": "extracted" },
+    { "name": "10 nm nanodiamond", "role": "anode_additive", "field_state": "extracted" },
+    { "name": "30 nm nanodiamond", "role": "anode_additive", "field_state": "extracted" },
+    { "name": "PAA binder", "role": "binder", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion half-cell",
+    "format": { "value": "silicon-nanodiamond anode half-cell", "field_state": "extracted" },
+    "voltage_window": { "value": "0.01-1.5", "unit": "V", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "mix silicon flakes with nanodiamond additive", "field_state": "extracted" },
+    { "name": "assemble lithium-ion half-cell", "field_state": "inferred" },
+    { "name": "cycle silicon anodes for 200 charge-discharge cycles", "field_state": "extracted" },
+    { "name": "test rate capability from 0.2 to 4 mA/cm2", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "specific capacity", "method": "galvanostatic charge-discharge cycling", "field_state": "extracted" },
+    { "name": "capacity retention", "method": "200-cycle cycling test", "field_state": "extracted" },
+    { "name": "rate capability", "method": "current-density sweep", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "specific_capacity",
+      "value": 2597,
+      "unit": "mAh/g",
+      "context": "silicon anode with 10 nm nanodiamond after 200 cycles",
+      "evidence": "silicon anodes with added 10 nm nanodiamond maintained 2597 mAh/g after prolonged cycling."
+    },
+    {
+      "metric": "capacity_retention",
+      "value": 74.2,
+      "unit": "percent",
+      "context": "silicon anode with 10 nm nanodiamond after 200 cycles",
+      "evidence": "capacity retention rates of 74.2% and 69.5% were reported for 10 nm and 30 nm nanodiamond anodes."
+    },
+    {
+      "metric": "rate_capacity",
+      "value": 1010,
+      "unit": "mAh/g",
+      "context": "nanodiamond-modified silicon anode at 4 mA/cm2",
+      "evidence": "the Si-based anode with nanodiamonds exhibited 1010 mAh/g even at 4 mA/cm2."
+    },
+    {
+      "metric": "voltage_window",
+      "value": "0.01-1.5",
+      "unit": "V",
+      "context": "half-cell testing",
+      "evidence": "the voltage range for the half cell spanned from 0.01 V to 1.5 V."
+    }
+  ],
+  "assumptions": [
+    { "field": "primary_target_variant", "value": "10 nm nanodiamond silicon anode", "reason": "it has the highest reported 200-cycle capacity and retention among the nanodiamond variants" }
+  ],
+  "unsupported_reasons": []
+}

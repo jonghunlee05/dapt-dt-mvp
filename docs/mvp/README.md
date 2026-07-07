@@ -7,6 +7,7 @@ This folder contains implementation-facing MVP decisions, demo scripts, and acce
 | Ticket | Artifact | Status |
 | --- | --- | --- |
 | DAPT-MVP-001 | [First Supported Domain and Demo Scenario](./DAPT-MVP-001-domain-and-demo.md) | Approved |
+| DAPT-MVP-002 | [Golden Battery Paper Benchmark Set](./DAPT-MVP-002-golden-benchmark.md) | Ready for pipeline development |
 
 ## Current MVP Scope
 
