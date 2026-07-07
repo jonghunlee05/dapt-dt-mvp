@@ -1,0 +1,15 @@
+# DAPT MVP
+
+This folder contains implementation-facing MVP decisions, demo scripts, and acceptance notes derived from the Jira backlog.
+
+## Ticket Artifacts
+
+| Ticket | Artifact | Status |
+| --- | --- | --- |
+| DAPT-MVP-001 | [First Supported Domain and Demo Scenario](./DAPT-MVP-001-domain-and-demo.md) | Approved |
+
+## Current MVP Scope
+
+The MVP starts with lithium-ion battery electrode/cell performance papers. The first demo path is:
+
+`paper PDF -> extracted experiment -> battery simulation -> replication score -> editable parameter sandbox -> before/after comparison`
