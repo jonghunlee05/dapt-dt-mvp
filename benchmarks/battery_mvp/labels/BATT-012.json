@@ -1,0 +1,62 @@
+{
+  "paper_id": "BATT-012",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-012.pdf",
+  "materials": [
+    { "name": "tin oxide", "role": "anode_active_material", "field_state": "extracted" },
+    { "name": "pyrolyzed chitosan", "role": "carbon_matrix", "field_state": "extracted" },
+    { "name": "lithium", "role": "counter_electrode", "field_state": "inferred" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion half-cell",
+    "format": { "value": "negative-electrode half-cell", "field_state": "inferred" },
+    "voltage_window": { "value": "unknown", "unit": "V", "field_state": "missing" }
+  },
+  "process_steps": [
+    { "name": "encapsulate tin oxide into pyrolyzed chitosan", "field_state": "extracted" },
+    { "name": "assemble negative-electrode lithium-ion cell", "field_state": "inferred" },
+    { "name": "cycle at stepped current densities from 18 to 180 mA/g and back to 18 mA/g", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "specific capacity", "method": "galvanostatic cycling", "field_state": "extracted" },
+    { "name": "capacity retention", "method": "rate/current-density cycling sequence", "field_state": "extracted" },
+    { "name": "capacity fade", "method": "70-cycle cycling test", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "specific_capacity",
+      "value": 467,
+      "unit": "mAh/g",
+      "context": "last cycle after returning to 18 mA/g",
+      "evidence": "the specific capacity of the last cycle was 467 mAh/g after changing the current density to 18 mA/g."
+    },
+    {
+      "metric": "capacity_fade",
+      "value": 2,
+      "unit": "percent",
+      "context": "70 cycles at the reported low-current endpoint",
+      "evidence": "467 mAh/g at 18 mA/g and a capacity fade of only 2% after 70 cycles is reported."
+    },
+    {
+      "metric": "specific_capacity",
+      "value": 162,
+      "unit": "mAh/g",
+      "context": "last discharge at 180 mA/g",
+      "evidence": "for 180 mA/g, the first and last discharge capacities were 171 mAh/g and 162 mAh/g."
+    },
+    {
+      "metric": "capacity_retention",
+      "value": 98,
+      "unit": "percent",
+      "context": "last five cycles after returning to 18 mA/g",
+      "evidence": "the capacity retention of the last five cycles was 98%."
+    }
+  ],
+  "assumptions": [
+    { "field": "voltage_window", "value": "unknown", "reason": "not normalized in seed label from available extracted text" }
+  ],
+  "unsupported_reasons": []
+}

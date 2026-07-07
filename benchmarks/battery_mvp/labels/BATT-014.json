@@ -1,0 +1,62 @@
+{
+  "paper_id": "BATT-014",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-014.pdf",
+  "materials": [
+    { "name": "Fe-Ti-doped LiNi0.5Mn1.5O4", "role": "cathode_active_material", "field_state": "extracted" },
+    { "name": "graphite", "role": "anode_active_material", "field_state": "extracted" },
+    { "name": "Li3PO4", "role": "cathode_additive", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion full-cell",
+    "format": { "value": "LNMFTO graphite full cell with 1 wt% Li3PO4 cathode additive", "field_state": "extracted" },
+    "voltage_window": { "value": "3.5-4.9", "unit": "V", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "prepare Fe-Ti-doped LNMO cathode with 1 wt% Li3PO4 additive", "field_state": "extracted" },
+    { "name": "assemble graphite full cell", "field_state": "extracted" },
+    { "name": "cycle full cell for 1000 cycles in the 3.5-4.9 V window", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "capacity retention", "method": "1000-cycle stability test", "field_state": "extracted" },
+    { "name": "specific capacity", "method": "post-cycling discharge capacity", "field_state": "extracted" },
+    { "name": "areal capacity", "method": "cell loading and capacity calculation", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "capacity_retention",
+      "value": 90.2,
+      "unit": "percent",
+      "context": "LNMFTO graphite full cell with Li3PO4 over 1000 cycles at 26 C",
+      "evidence": "a capacity retention of 90.2% was received over 1000 cycles at T = 26 C in 3.5-4.9 V."
+    },
+    {
+      "metric": "specific_capacity",
+      "value": 109.9,
+      "unit": "mAh/g",
+      "context": "remaining active-material capacity after 1030 cycles",
+      "evidence": "remaining capacity of 109.9 mAh/g after 1030 cycles was obtained for the best cycling stability."
+    },
+    {
+      "metric": "areal_capacity",
+      "value": 2.3,
+      "unit": "mAh/cm2",
+      "context": "reported cell areal capacity for the Li3PO4 additive case",
+      "evidence": "remaining capacities of 109 mAh/g are reached in a cell with an areal capacity of 2.3 mAh/cm2."
+    },
+    {
+      "metric": "voltage_window",
+      "value": "3.5-4.9",
+      "unit": "V",
+      "context": "full-cell cycling window",
+      "evidence": "the reported potential range is 3.5-4.9 V."
+    }
+  ],
+  "assumptions": [
+    { "field": "temperature", "value": "26 C", "reason": "the 90.2% retention target is reported for the 26 C condition" }
+  ],
+  "unsupported_reasons": []
+}

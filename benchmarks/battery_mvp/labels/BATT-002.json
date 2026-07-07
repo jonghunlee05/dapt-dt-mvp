@@ -1,0 +1,48 @@
+{
+  "paper_id": "BATT-002",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-002.pdf",
+  "materials": [
+    { "name": "Li(Ni0.6Mn0.2Co0.2)O2", "role": "cathode_active_material", "field_state": "extracted" },
+    { "name": "laser-structured thick-film cathode", "role": "electrode_architecture", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion half-cell",
+    "format": { "value": "coin cell vs lithium", "field_state": "extracted" },
+    "nominal_capacity_basis": { "value": 172, "unit": "mAh/g", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "prepare thick-film NMC622 cathodes", "field_state": "extracted" },
+    { "name": "apply hierarchical laser ablation structure", "field_state": "extracted" },
+    { "name": "run C-rate sequence from C/2 through 5C", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "areal capacity", "method": "mass loading and capacity calculation", "field_state": "extracted" },
+    { "name": "capacity retention", "method": "C/2 cycling", "field_state": "extracted" },
+    { "name": "rate capability", "method": "multi-C-rate test", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "areal_capacity",
+      "value": 6.27,
+      "unit": "mAh/cm2",
+      "context": "BTA 2:1 laser-structured thick-film cathode",
+      "evidence": "BTA 2:1 ... Areal Capacity (mAh/cm2) ... 6.27 +/- 0.01."
+    },
+    {
+      "metric": "capacity_retention",
+      "value": 86,
+      "unit": "percent",
+      "context": "BT/BA thin-film electrodes after 100 cycles",
+      "evidence": "BT and BA own the highest capacity retention, with 86% after 100 cycles."
+    }
+  ],
+  "assumptions": [
+    { "field": "best_candidate_electrode", "value": "BTA 2:1 for areal capacity; BT/BA for retention", "reason": "paper reports multiple electrode architectures" }
+  ],
+  "unsupported_reasons": []
+}
+

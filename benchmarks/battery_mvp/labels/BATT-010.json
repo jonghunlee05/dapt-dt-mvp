@@ -1,0 +1,54 @@
+{
+  "paper_id": "BATT-010",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-010.pdf",
+  "materials": [
+    { "name": "silicon anode", "role": "anode_active_material", "field_state": "extracted" },
+    { "name": "NMC 622", "role": "cathode_active_material", "field_state": "extracted" },
+    { "name": "graphite", "role": "anode_reference_material", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion full-cell",
+    "format": { "value": "NMC622 full cell with silicon/graphite-based anode architectures", "field_state": "extracted" },
+    "voltage_window": { "value": "3.0-4.2", "unit": "V", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "prepare silicon electrodes with varied grade and architecture", "field_state": "extracted" },
+    { "name": "assemble NMC622 full cells", "field_state": "extracted" },
+    { "name": "cycle at 1C until end of life", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "areal capacity", "method": "electrode loading/capacity calculation", "field_state": "extracted" },
+    { "name": "cycle life", "method": "full-cell cycling", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "areal_capacity",
+      "value": 1.70,
+      "unit": "mAh/cm2",
+      "context": "deposited silicon-containing electrodes",
+      "evidence": "with an areal capacity of approximately 1.70 mAh/cm2 were deposited."
+    },
+    {
+      "metric": "cycle_count",
+      "value": 200,
+      "unit": "cycles",
+      "context": "full-cell cycling at 1C until end of life",
+      "evidence": "up to 200 full cycles at a C-rate of 1C were achieved until end of life was reached."
+    },
+    {
+      "metric": "voltage_window",
+      "value": "3.0-4.2",
+      "unit": "V",
+      "context": "full-cell cycling",
+      "evidence": "In the applied voltage window between 3.0 and 4.2 V."
+    }
+  ],
+  "assumptions": [
+    { "field": "primary_architecture", "value": "best-performing silicon architecture not fixed in seed label", "reason": "paper compares multiple silicon grades and electrode architectures" }
+  ],
+  "unsupported_reasons": []
+}

@@ -1,0 +1,47 @@
+{
+  "paper_id": "BATT-007",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-007.pdf",
+  "materials": [
+    { "name": "LiNi0.8Co0.1Mn0.1O2", "role": "cathode_active_material", "field_state": "extracted" },
+    { "name": "LaFeO3", "role": "surface_coating", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion half-cell",
+    "format": { "value": "coin cell vs lithium", "field_state": "inferred" },
+    "voltage_window": { "value": "3.0-4.6", "unit": "V vs Li/Li+", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "coat NCM811 with LaFeO3", "field_state": "extracted" },
+    { "name": "cycle high-voltage cathode between 3.0 and 4.6 V", "field_state": "extracted" },
+    { "name": "compare bare NCM811 and coated samples", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "specific capacity", "method": "charge/discharge cycling", "field_state": "extracted" },
+    { "name": "capacity retention", "method": "80-cycle cycling test", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "capacity_retention",
+      "value": 64.6,
+      "unit": "percent",
+      "context": "0.5 wt% LaFeO3@NCM811 after 80 cycles",
+      "evidence": "0.5 wt% LaFeO3@NCM811 ... capacity retentions of about 51.0% and 64.6%, respectively."
+    },
+    {
+      "metric": "specific_discharge_capacity",
+      "value": 143.2,
+      "unit": "mAh/g",
+      "context": "0.5 wt% LaFeO3@NCM811 at 2.0C",
+      "evidence": "0.5 wt% withstood the highest specific discharge capacity of 143.2 mA h g-1 even at ... 2.0C."
+    }
+  ],
+  "assumptions": [
+    { "field": "best_coating_loading", "value": "0.5 wt% LaFeO3", "reason": "selected from reported comparison as best capacity/retention candidate" }
+  ],
+  "unsupported_reasons": []
+}
+

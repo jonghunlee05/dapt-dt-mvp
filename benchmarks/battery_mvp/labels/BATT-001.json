@@ -1,0 +1,55 @@
+{
+  "paper_id": "BATT-001",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-001.pdf",
+  "materials": [
+    { "name": "LiFePO4/C twin microspheres", "role": "cathode_active_material", "field_state": "extracted" },
+    { "name": "lithium foil", "role": "counter_electrode", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion half-cell",
+    "format": { "value": "coin-type half-cell", "field_state": "inferred" },
+    "voltage_window": { "value": "2.4-4.2", "unit": "V vs Li/Li+", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "synthesize LiFePO4/C twin microspheres", "field_state": "extracted" },
+    { "name": "assemble lithium half-cell in argon glove box", "field_state": "extracted" },
+    { "name": "run galvanostatic charge/discharge and rate cycling", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "specific capacity", "method": "galvanostatic cycling", "field_state": "extracted" },
+    { "name": "rate capability", "method": "multi-C-rate cycling", "field_state": "extracted" },
+    { "name": "cycle fade", "method": "1000-cycle stability test", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "specific_capacity",
+      "value": 156.3,
+      "unit": "mAh/g",
+      "context": "LFP/C-60 at 0.2C",
+      "evidence": "LFP/C-60 has the highest specific capacity of 156.3 mA h g-1."
+    },
+    {
+      "metric": "capacity_loss_rate",
+      "value": 0.01737,
+      "unit": "percent_per_cycle",
+      "context": "LFP/C-60 over 1000 cycles",
+      "evidence": "the average capacity loss rate of 1000 cycles is only 0.01737% per cycle."
+    },
+    {
+      "metric": "voltage_window",
+      "value": "2.4-4.2",
+      "unit": "V vs Li/Li+",
+      "context": "electrochemical cycling window",
+      "evidence": "performed in a fixed voltage window between 2.4-4.2 V."
+    }
+  ],
+  "assumptions": [
+    { "field": "electrolyte", "value": "unknown", "reason": "not normalized in seed label" }
+  ],
+  "unsupported_reasons": []
+}
+

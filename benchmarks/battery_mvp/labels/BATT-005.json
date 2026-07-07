@@ -1,0 +1,46 @@
+{
+  "paper_id": "BATT-005",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-005.pdf",
+  "materials": [
+    { "name": "Li1.0Ni0.6Mn0.2Co0.2O2", "role": "cathode_active_material", "field_state": "extracted" },
+    { "name": "modified coprecipitation precursor", "role": "process_variable", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion half-cell",
+    "format": { "value": "coin cell vs lithium", "field_state": "inferred" }
+  },
+  "process_steps": [
+    { "name": "synthesize nickel-rich NMC by modified coprecipitation", "field_state": "extracted" },
+    { "name": "prepare cathode electrode", "field_state": "extracted" },
+    { "name": "cycle at low C-rate and evaluate retention", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "specific capacity", "method": "charge/discharge cycling", "field_state": "extracted" },
+    { "name": "capacity retention", "method": "100-cycle cycling test", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "specific_capacity",
+      "value": 206.9,
+      "unit": "mAh/g",
+      "context": "0.05C",
+      "evidence": "maximum specific capacity of up to 206.9 mAh g-1 at 0.05 C."
+    },
+    {
+      "metric": "capacity_retention",
+      "value": 83.22,
+      "unit": "percent",
+      "context": "after 100 cycles",
+      "evidence": "retention capacity of 83.22% after 100 cycles."
+    }
+  ],
+  "assumptions": [
+    { "field": "voltage_window", "value": "unknown", "reason": "not normalized in seed label" }
+  ],
+  "unsupported_reasons": []
+}
+

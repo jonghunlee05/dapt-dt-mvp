@@ -1,0 +1,47 @@
+{
+  "paper_id": "BATT-009",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-009.pdf",
+  "materials": [
+    { "name": "SiOx/C@graphite hybrid", "role": "anode_active_material", "field_state": "extracted" },
+    { "name": "rice husk derived carbon", "role": "carbon_matrix", "field_state": "extracted" },
+    { "name": "graphite", "role": "conductive_matrix", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion half-cell",
+    "format": { "value": "coin cell vs lithium", "field_state": "inferred" }
+  },
+  "process_steps": [
+    { "name": "synthesize SiOx/C@graphite by carbonization and hydrogen reduction", "field_state": "extracted" },
+    { "name": "prepare anode electrode", "field_state": "extracted" },
+    { "name": "cycle at 0.5 A/g and 1 A/g", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "reversible capacity", "method": "galvanostatic cycling", "field_state": "extracted" },
+    { "name": "rate capability", "method": "current-density cycling", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "reversible_capacity",
+      "value": 842,
+      "unit": "mAh/g",
+      "context": "after 300 cycles at 0.5 A/g",
+      "evidence": "842 mAh g-1 after 300 cycles at 0.5 A g-1."
+    },
+    {
+      "metric": "rate_capacity",
+      "value": 562,
+      "unit": "mAh/g",
+      "context": "after 300 cycles at 1 A/g",
+      "evidence": "562 mAh g-1 after 300 cycles at 1 A g-1."
+    }
+  ],
+  "assumptions": [
+    { "field": "voltage_window", "value": "unknown", "reason": "not normalized in seed label" }
+  ],
+  "unsupported_reasons": []
+}
+

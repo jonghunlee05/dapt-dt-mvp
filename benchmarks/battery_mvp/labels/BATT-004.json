@@ -1,0 +1,54 @@
+{
+  "paper_id": "BATT-004",
+  "schema_version": "0.1",
+  "label_status": "complete_v0",
+  "support_status": "supported",
+  "experiment_type": "battery_cell_performance",
+  "source_pdf": "pdfs/BATT-004.pdf",
+  "materials": [
+    { "name": "LMO@C", "role": "core_shell_cathode_active_material", "field_state": "extracted" },
+    { "name": "graphite", "role": "anode_active_material", "field_state": "extracted" }
+  ],
+  "cell": {
+    "chemistry": "lithium-ion full-cell",
+    "format": { "value": "LMO@C//graphite full cell", "field_state": "extracted" },
+    "voltage_window": { "value": "3.0-4.3", "unit": "V", "field_state": "extracted" }
+  },
+  "process_steps": [
+    { "name": "prepare carbon-shell LiMn2O4 cathode material", "field_state": "extracted" },
+    { "name": "assemble LMO@C//graphite full cell", "field_state": "extracted" },
+    { "name": "run cycling at 1C", "field_state": "extracted" }
+  ],
+  "measurements": [
+    { "name": "capacity retention", "method": "long-cycle full-cell test", "field_state": "extracted" },
+    { "name": "voltage window", "method": "galvanostatic cycling", "field_state": "extracted" }
+  ],
+  "reported_results": [
+    {
+      "metric": "capacity_retention",
+      "value": 67.24,
+      "unit": "percent",
+      "context": "LMO@C//graphite after 900 cycles at 1C",
+      "evidence": "LMO@C ... capacity retention at 67.24% after 900 cycles."
+    },
+    {
+      "metric": "cycle_count",
+      "value": 900,
+      "unit": "cycles",
+      "context": "1C full-cell cycling",
+      "evidence": "rate of 1 C for 900 cycles."
+    },
+    {
+      "metric": "voltage_window",
+      "value": "3.0-4.3",
+      "unit": "V vs Li/Li+",
+      "context": "half-cell cycling comparison",
+      "evidence": "voltage range of 3.0-4.3 V vs. Li/Li+."
+    }
+  ],
+  "assumptions": [
+    { "field": "simulation_target_preference", "value": "full_cell_retention", "reason": "paper includes half-cell and full-cell data; full-cell retention is MVP-relevant" }
+  ],
+  "unsupported_reasons": []
+}
+

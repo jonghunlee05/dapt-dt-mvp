@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dapt.local/schema/battery_mvp/papers.schema.json",
+  "title": "Battery MVP Benchmark Papers",
+  "type": "object",
+  "required": ["benchmark_id", "schema_version", "created_date", "domain_decision", "expected_counts", "papers"],
+  "properties": {
+    "benchmark_id": { "type": "string" },
+    "schema_version": { "type": "string" },
+    "created_date": { "type": "string" },
+    "domain_decision": { "type": "string" },
+    "expected_counts": {
+      "type": "object",
+      "required": ["papers", "supported", "unsupported", "complete_v0_labels"]
+    },
+    "papers": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "pdf_filename",
+          "pdf_sha256",
+          "pdf_size_bytes",
+          "expected_support_status",
+          "label_file",
+          "rationale"
+        ]
+      }
+    }
+  }
+}
+
