@@ -56,3 +56,5 @@ def test_openapi_includes_system_endpoints() -> None:
     assert "/health" in response.json()["paths"]
     assert "/version" in response.json()["paths"]
     assert "/papers/upload" in response.json()["paths"]
+    assert "/papers/{paper_id}/parse" in response.json()["paths"]
+    assert "/papers/{paper_id}/document-ast" in response.json()["paths"]

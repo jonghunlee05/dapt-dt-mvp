@@ -1,3 +1,4 @@
+import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Request, Response, UploadFile, status
@@ -5,9 +6,11 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
 from app.db.session import get_db_session
+from app.schemas.document_ast import DocumentASTResponse, PaperParseResponse
 from app.schemas.health import HealthResponse
 from app.schemas.papers import PaperUploadResponse
 from app.schemas.version import VersionResponse
+from app.services.document_parser import DocumentParserService
 from app.services.health import HealthService
 from app.services.papers import PaperUploadService
 
@@ -24,6 +27,13 @@ def get_paper_upload_service(
     db_session: Annotated[Session, Depends(get_db_session)],
 ) -> PaperUploadService:
     return PaperUploadService(settings=settings, db_session=db_session)
+
+
+def get_document_parser_service(
+    settings: Annotated[Settings, Depends(get_settings)],
+    db_session: Annotated[Session, Depends(get_db_session)],
+) -> DocumentParserService:
+    return DocumentParserService(settings=settings, db_session=db_session)
 
 
 @router.get("/health", response_model=HealthResponse, tags=["system"])
@@ -62,3 +72,34 @@ def upload_paper(
     if result.duplicate_of is not None:
         response.status_code = status.HTTP_200_OK
     return result
+
+
+@router.post(
+    "/papers/{paper_id}/parse",
+    response_model=PaperParseResponse,
+    status_code=status.HTTP_201_CREATED,
+    tags=["papers"],
+)
+def parse_paper(
+    paper_id: uuid.UUID,
+    document_parser_service: Annotated[
+        DocumentParserService,
+        Depends(get_document_parser_service),
+    ],
+) -> PaperParseResponse:
+    return document_parser_service.parse(paper_id)
+
+
+@router.get(
+    "/papers/{paper_id}/document-ast",
+    response_model=DocumentASTResponse,
+    tags=["papers"],
+)
+def get_document_ast(
+    paper_id: uuid.UUID,
+    document_parser_service: Annotated[
+        DocumentParserService,
+        Depends(get_document_parser_service),
+    ],
+) -> DocumentASTResponse:
+    return document_parser_service.get_document_ast(paper_id)
