@@ -9,10 +9,12 @@ from app.db.session import get_db_session
 from app.schemas.document_ast import DocumentASTResponse, PaperParseResponse
 from app.schemas.health import HealthResponse
 from app.schemas.papers import PaperUploadResponse
+from app.schemas.section_classification import SectionClassification
 from app.schemas.version import VersionResponse
 from app.services.document_parser import DocumentParserService
 from app.services.health import HealthService
 from app.services.papers import PaperUploadService
+from app.services.section_classifier import SectionClassifierService
 
 
 router = APIRouter()
@@ -34,6 +36,13 @@ def get_document_parser_service(
     db_session: Annotated[Session, Depends(get_db_session)],
 ) -> DocumentParserService:
     return DocumentParserService(settings=settings, db_session=db_session)
+
+
+def get_section_classifier_service(
+    settings: Annotated[Settings, Depends(get_settings)],
+    db_session: Annotated[Session, Depends(get_db_session)],
+) -> SectionClassifierService:
+    return SectionClassifierService(settings=settings, db_session=db_session)
 
 
 @router.get("/health", response_model=HealthResponse, tags=["system"])
@@ -103,3 +112,18 @@ def get_document_ast(
     ],
 ) -> DocumentASTResponse:
     return document_parser_service.get_document_ast(paper_id)
+
+
+@router.post(
+    "/papers/{paper_id}/classify-sections",
+    response_model=list[SectionClassification],
+    tags=["papers"],
+)
+def classify_paper_sections(
+    paper_id: uuid.UUID,
+    section_classifier_service: Annotated[
+        SectionClassifierService,
+        Depends(get_section_classifier_service),
+    ],
+) -> list[SectionClassification]:
+    return section_classifier_service.classify(paper_id)

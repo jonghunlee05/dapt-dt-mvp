@@ -11,6 +11,7 @@ This folder contains implementation-facing MVP decisions, demo scripts, and acce
 | DAPT-MVP-003 | [Backend Skeleton, Database, and Local Dev Stack](./DAPT-MVP-003-backend-skeleton.md) | Ready for service implementation |
 | DAPT-MVP-004 | [PDF Upload and Paper Registry](./DAPT-MVP-004-pdf-upload-registry.md) | Ready for review |
 | DAPT-MVP-005 | [PDF to Document AST](./DAPT-MVP-005-document-ast.md) | Ready for review |
+| DAPT-MVP-006 | [Section Classification](./DAPT-MVP-006-section-classification.md) | Ready for review |
 
 ## Current MVP Scope
 
