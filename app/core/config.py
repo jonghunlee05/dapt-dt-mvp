@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -39,6 +39,17 @@ class Settings(BaseSettings):
     grobid_timeout_seconds: float = Field(
         default=120.0,
         alias="DAPT_GROBID_TIMEOUT_SECONDS",
+        gt=0,
+    )
+
+    openai_api_key: SecretStr | None = Field(default=None, alias="DAPT_OPENAI_API_KEY")
+    section_classifier_model: str = Field(
+        default="gpt-5.5",
+        alias="DAPT_SECTION_CLASSIFIER_MODEL",
+    )
+    section_classifier_timeout_seconds: float = Field(
+        default=30.0,
+        alias="DAPT_SECTION_CLASSIFIER_TIMEOUT_SECONDS",
         gt=0,
     )
 

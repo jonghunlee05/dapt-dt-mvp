@@ -31,6 +31,7 @@ docker compose down
 - Upload paper PDF: `http://localhost:8010/papers/upload`
 - Parse uploaded paper: `http://localhost:8010/papers/{paper_id}/parse`
 - Retrieve Document AST: `http://localhost:8010/papers/{paper_id}/document-ast`
+- Classify paper sections: `http://localhost:8010/papers/{paper_id}/classify-sections`
 - OpenAPI JSON: `http://localhost:8010/openapi.json`
 - Swagger UI: `http://localhost:8010/docs`
 - MinIO console: `http://localhost:9011`
@@ -74,3 +75,16 @@ Use the `paper_id` returned by the upload endpoint:
 curl -X POST http://localhost:8010/papers/<paper_id>/parse
 curl http://localhost:8010/papers/<paper_id>/document-ast
 ```
+
+## Section Classification Smoke Test
+
+Classify the latest parsed Document AST. Rule-based classification works without external
+credentials:
+
+```bash
+curl -X POST http://localhost:8010/papers/<paper_id>/classify-sections
+```
+
+To enable GPT-5.5 only for ambiguous headings, create the gitignored `.env` file and set
+`DAPT_OPENAI_API_KEY`. The default model and timeout can be changed with
+`DAPT_SECTION_CLASSIFIER_MODEL` and `DAPT_SECTION_CLASSIFIER_TIMEOUT_SECONDS`.
