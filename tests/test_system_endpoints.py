@@ -55,3 +55,4 @@ def test_openapi_includes_system_endpoints() -> None:
     assert response.status_code == 200
     assert "/health" in response.json()["paths"]
     assert "/version" in response.json()["paths"]
+    assert "/papers/upload" in response.json()["paths"]
