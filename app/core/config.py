@@ -32,6 +32,16 @@ class Settings(BaseSettings):
         alias="DAPT_OBJECT_STORAGE_SECRET_KEY",
     )
 
+    grobid_base_url: str = Field(
+        default="http://grobid:8070",
+        alias="DAPT_GROBID_BASE_URL",
+    )
+    grobid_timeout_seconds: float = Field(
+        default=120.0,
+        alias="DAPT_GROBID_TIMEOUT_SECONDS",
+        gt=0,
+    )
+
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
 

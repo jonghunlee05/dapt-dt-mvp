@@ -20,6 +20,9 @@ from app.schemas.papers import PaperUploadResponse
 
 class PaperParseStatus(str, Enum):
     UPLOADED = "UPLOADED"
+    PARSING = "PARSING"
+    PARSED = "PARSED"
+    PARSE_FAILED = "PARSE_FAILED"
 
 
 @dataclass(frozen=True)

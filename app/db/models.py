@@ -46,6 +46,7 @@ class DocumentAST(Base, TimestampMixin):
     parser_version: Mapped[str | None] = mapped_column(String(128), nullable=True)
     status: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     ast_json: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
+    parser_metadata: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict)
     error_json: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
 
     paper: Mapped[Paper] = relationship(back_populates="document_asts")
