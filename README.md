@@ -32,6 +32,8 @@ docker compose down
 - Parse uploaded paper: `http://localhost:8010/papers/{paper_id}/parse`
 - Retrieve Document AST: `http://localhost:8010/papers/{paper_id}/document-ast`
 - Classify paper sections: `http://localhost:8010/papers/{paper_id}/classify-sections`
+- Create Experiment IR revision: `http://localhost:8010/papers/{paper_id}/experiments`
+- Retrieve Experiment IR revision: `http://localhost:8010/experiments/{experiment_id}`
 - OpenAPI JSON: `http://localhost:8010/openapi.json`
 - Swagger UI: `http://localhost:8010/docs`
 - MinIO console: `http://localhost:9011`
@@ -88,3 +90,23 @@ curl -X POST http://localhost:8010/papers/<paper_id>/classify-sections
 To enable GPT-5.5 only for ambiguous headings, create the gitignored `.env` file and set
 `DAPT_OPENAI_API_KEY`. The default model and timeout can be changed with
 `DAPT_SECTION_CLASSIFIER_MODEL` and `DAPT_SECTION_CLASSIFIER_TIMEOUT_SECONDS`.
+
+## Experiment IR Smoke Test
+
+Create a revision from the canonical BATT-002 Experiment IR, then retrieve it with the returned
+`experiment_id`:
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  --data @benchmarks/battery_mvp/examples/BATT-002.experiment-ir.v0.1.json \
+  http://localhost:8010/papers/<paper_id>/experiments
+
+curl http://localhost:8010/experiments/<experiment_id>
+```
+
+Verify that the committed JSON Schema matches the Pydantic model:
+
+```bash
+python3 tools/export_experiment_ir_schema.py --check
+```
