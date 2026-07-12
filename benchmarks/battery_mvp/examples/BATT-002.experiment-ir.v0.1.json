@@ -1,0 +1,811 @@
+{
+  "schema_version": "0.1",
+  "experiment_type": "battery_cell_performance",
+  "support_status": "supported",
+  "materials": [
+    {
+      "id": "material-nmc622",
+      "name": {
+        "value": "Li(Ni0.6Mn0.2Co0.2)O2",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0005",
+            "page_range": { "start": 3, "end": 3 },
+            "block_id": "block-00026",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "two commercially available NMC 622 powders were used"
+          }
+        ],
+        "reason": null
+      },
+      "role": {
+        "value": "cathode_active_material",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 0.99,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0005",
+            "page_range": { "start": 3, "end": 3 },
+            "block_id": "block-00026",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "NMC 622 powders were used in this work"
+          }
+        ],
+        "reason": null
+      },
+      "parameters": [
+        {
+          "id": "parameter-particle-size-ba",
+          "name": {
+            "value": "BA particle size",
+            "unit": null,
+            "field_state": "extracted",
+            "confidence": 0.99,
+            "provenance": [
+              {
+                "paper_id": "BATT-002",
+                "section_id": "section-0005",
+                "page_range": { "start": 3, "end": 3 },
+                "block_id": "block-00026",
+                "table_id": null,
+                "figure_id": null,
+                "quote": "large particle size of 12.8 µ m"
+              }
+            ],
+            "reason": null
+          },
+          "value": {
+            "value": 12.8,
+            "unit": "um",
+            "field_state": "extracted",
+            "confidence": 0.99,
+            "provenance": [
+              {
+                "paper_id": "BATT-002",
+                "section_id": "section-0005",
+                "page_range": { "start": 3, "end": 3 },
+                "block_id": "block-00026",
+                "table_id": null,
+                "figure_id": null,
+                "quote": "large particle size of 12.8 µ m"
+              }
+            ],
+            "reason": null
+          },
+          "description": null
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "component-unstructured-cathode",
+      "name": {
+        "value": "BTA 2:1 thick-film cathode",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 0.98,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0005",
+            "page_range": { "start": 3, "end": 3 },
+            "block_id": "block-00029",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "BTA 2:1"
+          }
+        ],
+        "reason": null
+      },
+      "component_type": {
+        "value": "cathode",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0005",
+            "page_range": { "start": 3, "end": 3 },
+            "block_id": "block-00029",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "Three different types of cathodes were manufactured"
+          }
+        ],
+        "reason": null
+      },
+      "state": {
+        "value": "unstructured",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 0.98,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0005",
+            "page_range": { "start": 3, "end": 3 },
+            "block_id": "block-00029",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "hierarchical structures with two layers"
+          }
+        ],
+        "reason": null
+      },
+      "parameters": [
+        {
+          "id": "parameter-cathode-thickness",
+          "name": {
+            "value": "cathode thickness",
+            "unit": null,
+            "field_state": "extracted",
+            "confidence": 1.0,
+            "provenance": [
+              {
+                "paper_id": "BATT-002",
+                "section_id": "section-0013",
+                "page_range": { "start": 6, "end": 6 },
+                "block_id": "block-00064",
+                "table_id": "table-0001",
+                "figure_id": null,
+                "quote": "BTA 2:1 154 ± 1"
+              }
+            ],
+            "reason": null
+          },
+          "value": {
+            "value": 154,
+            "unit": "um",
+            "field_state": "extracted",
+            "confidence": 1.0,
+            "provenance": [
+              {
+                "paper_id": "BATT-002",
+                "section_id": "section-0013",
+                "page_range": { "start": 6, "end": 6 },
+                "block_id": "block-00064",
+                "table_id": "table-0001",
+                "figure_id": null,
+                "quote": "BTA 2:1 154 ± 1"
+              }
+            ],
+            "reason": null
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "component-structured-cathode",
+      "name": {
+        "value": "laser-structured BTA 2:1 cathode",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 0.98,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0006",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00034",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "Line structures with 200 µ m pitch"
+          }
+        ],
+        "reason": null
+      },
+      "component_type": {
+        "value": "cathode",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0006",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00034",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "generate laser structures and cut cathodes"
+          }
+        ],
+        "reason": null
+      },
+      "state": {
+        "value": "laser_structured",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0006",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00034",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "laser structures"
+          }
+        ],
+        "reason": null
+      },
+      "parameters": []
+    },
+    {
+      "id": "component-coin-cell",
+      "name": {
+        "value": "CR2032 lithium half-cell",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0007",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00038",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "assembled versus lithium foil in coin cells CR2032"
+          }
+        ],
+        "reason": null
+      },
+      "component_type": {
+        "value": "battery_cell",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0007",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00038",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "coin cells CR2032"
+          }
+        ],
+        "reason": null
+      },
+      "state": null,
+      "parameters": []
+    }
+  ],
+  "equipment": [
+    {
+      "id": "equipment-femtosecond-laser",
+      "name": {
+        "value": "Tangerine femtosecond fiber laser",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0006",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00034",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "ultrafast femtosecond fiber laser (Tangerine)"
+          }
+        ],
+        "reason": null
+      },
+      "equipment_type": {
+        "value": "fiber_laser",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0006",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00034",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "femtosecond fiber laser"
+          }
+        ],
+        "reason": null
+      },
+      "parameters": [
+        {
+          "id": "parameter-laser-wavelength",
+          "name": {
+            "value": "laser wavelength",
+            "unit": null,
+            "field_state": "extracted",
+            "confidence": 1.0,
+            "provenance": [
+              {
+                "paper_id": "BATT-002",
+                "section_id": "section-0006",
+                "page_range": { "start": 4, "end": 4 },
+                "block_id": "block-00034",
+                "table_id": null,
+                "figure_id": null,
+                "quote": "operational wavelength of 515 nm"
+              }
+            ],
+            "reason": null
+          },
+          "value": {
+            "value": 515,
+            "unit": "nm",
+            "field_state": "extracted",
+            "confidence": 1.0,
+            "provenance": [
+              {
+                "paper_id": "BATT-002",
+                "section_id": "section-0006",
+                "page_range": { "start": 4, "end": 4 },
+                "block_id": "block-00034",
+                "table_id": null,
+                "figure_id": null,
+                "quote": "operational wavelength of 515 nm"
+              }
+            ],
+            "reason": null
+          },
+          "description": null
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "id": "parameter-nominal-capacity-basis",
+      "name": {
+        "value": "nominal capacity basis",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0009",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00041",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "a specific capacity of 172 mAh/g"
+          }
+        ],
+        "reason": null
+      },
+      "value": {
+        "value": 172,
+        "unit": "mAh/g",
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0009",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00041",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "a specific capacity of 172 mAh/g"
+          }
+        ],
+        "reason": null
+      },
+      "description": null
+    }
+  ],
+  "process_steps": [
+    {
+      "id": "process-electrode-preparation",
+      "name": {
+        "value": "prepare thick-film NMC622 cathode",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 0.99,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0005",
+            "page_range": { "start": 3, "end": 3 },
+            "block_id": "block-00027",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "electrode slurry was prepared"
+          }
+        ],
+        "reason": null
+      },
+      "sequence": 1,
+      "description": null,
+      "parameters": []
+    },
+    {
+      "id": "process-laser-structuring",
+      "name": {
+        "value": "apply hierarchical laser ablation structure",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 0.99,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0006",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00034",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "applied to generate laser structures"
+          }
+        ],
+        "reason": null
+      },
+      "sequence": 2,
+      "description": null,
+      "parameters": []
+    },
+    {
+      "id": "process-cell-assembly",
+      "name": {
+        "value": "assemble CR2032 lithium half-cell",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0007",
+            "page_range": { "start": 4, "end": 4 },
+            "block_id": "block-00038",
+            "table_id": null,
+            "figure_id": null,
+            "quote": "assembled versus lithium foil in coin cells CR2032"
+          }
+        ],
+        "reason": null
+      },
+      "sequence": 3,
+      "description": null,
+      "parameters": []
+    }
+  ],
+  "measurements": [
+    {
+      "id": "measurement-areal-capacity",
+      "name": {
+        "value": "areal capacity",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0013",
+            "page_range": { "start": 7, "end": 7 },
+            "block_id": "block-00077",
+            "table_id": "table-0002",
+            "figure_id": null,
+            "quote": "Areal Capacity (mAh/cm2)"
+          }
+        ],
+        "reason": null
+      },
+      "method": {
+        "value": "mass loading and capacity calculation",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 0.95,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0013",
+            "page_range": { "start": 7, "end": 7 },
+            "block_id": "block-00076",
+            "table_id": "table-0002",
+            "figure_id": null,
+            "quote": "active mass loading and areal capacity"
+          }
+        ],
+        "reason": null
+      },
+      "parameters": []
+    },
+    {
+      "id": "measurement-capacity-retention",
+      "name": {
+        "value": "capacity retention",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0021",
+            "page_range": { "start": 12, "end": 12 },
+            "block_id": "block-00153",
+            "table_id": null,
+            "figure_id": "figure-0012",
+            "quote": "highest capacity retention, with 86% after 100 cycles"
+          }
+        ],
+        "reason": null
+      },
+      "method": {
+        "value": "long-term cycling",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 0.98,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0021",
+            "page_range": { "start": 12, "end": 12 },
+            "block_id": "block-00153",
+            "table_id": null,
+            "figure_id": "figure-0012",
+            "quote": "tested at 1C for 100 cycles"
+          }
+        ],
+        "reason": null
+      },
+      "parameters": []
+    }
+  ],
+  "reported_results": [
+    {
+      "id": "result-areal-capacity",
+      "metric": {
+        "value": "areal_capacity",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0013",
+            "page_range": { "start": 7, "end": 7 },
+            "block_id": "block-00077",
+            "table_id": "table-0002",
+            "figure_id": null,
+            "quote": "BTA 2:1 6.27 ± 0.01"
+          }
+        ],
+        "reason": null
+      },
+      "value": {
+        "value": 6.27,
+        "unit": "mAh/cm2",
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0013",
+            "page_range": { "start": 7, "end": 7 },
+            "block_id": "block-00077",
+            "table_id": "table-0002",
+            "figure_id": null,
+            "quote": "BTA 2:1 6.27 ± 0.01"
+          }
+        ],
+        "reason": null
+      },
+      "context": {
+        "value": "BTA 2:1 laser-structured thick-film cathode",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 0.99,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0013",
+            "page_range": { "start": 7, "end": 7 },
+            "block_id": "block-00077",
+            "table_id": "table-0002",
+            "figure_id": null,
+            "quote": "BTA 2:1"
+          }
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "result-capacity-retention",
+      "metric": {
+        "value": "capacity_retention",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0021",
+            "page_range": { "start": 12, "end": 12 },
+            "block_id": "block-00153",
+            "table_id": null,
+            "figure_id": "figure-0012",
+            "quote": "capacity retention, with 86% after 100 cycles"
+          }
+        ],
+        "reason": null
+      },
+      "value": {
+        "value": 86,
+        "unit": "percent",
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0021",
+            "page_range": { "start": 12, "end": 12 },
+            "block_id": "block-00153",
+            "table_id": null,
+            "figure_id": "figure-0012",
+            "quote": "capacity retention, with 86% after 100 cycles"
+          }
+        ],
+        "reason": null
+      },
+      "context": {
+        "value": "BT and BA thin-film electrodes after 100 cycles",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 0.99,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0021",
+            "page_range": { "start": 12, "end": 12 },
+            "block_id": "block-00153",
+            "table_id": null,
+            "figure_id": "figure-0012",
+            "quote": "BT and BA own the highest capacity retention"
+          }
+        ],
+        "reason": null
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "assumption-primary-target",
+      "field_path": "simulation_targets[0]",
+      "value": {
+        "value": "Use BTA 2:1 areal capacity as the primary scalar target",
+        "unit": null,
+        "field_state": "assumed",
+        "confidence": 0.8,
+        "provenance": [],
+        "reason": "The paper reports multiple architectures and performance objectives."
+      }
+    }
+  ],
+  "simulation_targets": [
+    {
+      "id": "target-areal-capacity",
+      "reported_result_id": "result-areal-capacity",
+      "metric": {
+        "value": "areal_capacity",
+        "unit": null,
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0013",
+            "page_range": { "start": 7, "end": 7 },
+            "block_id": "block-00077",
+            "table_id": "table-0002",
+            "figure_id": null,
+            "quote": "Areal Capacity (mAh/cm2)"
+          }
+        ],
+        "reason": null
+      },
+      "value": {
+        "value": 6.27,
+        "unit": "mAh/cm2",
+        "field_state": "extracted",
+        "confidence": 1.0,
+        "provenance": [
+          {
+            "paper_id": "BATT-002",
+            "section_id": "section-0013",
+            "page_range": { "start": 7, "end": 7 },
+            "block_id": "block-00077",
+            "table_id": "table-0002",
+            "figure_id": null,
+            "quote": "BTA 2:1 6.27 ± 0.01"
+          }
+        ],
+        "reason": null
+      },
+      "context": {
+        "value": "Primary scalar comparison target",
+        "unit": null,
+        "field_state": "assumed",
+        "confidence": 0.8,
+        "provenance": [],
+        "reason": "Selected from multiple reported performance outcomes for the MVP demo."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "source_id": "material-nmc622",
+      "target_id": "process-electrode-preparation",
+      "relation": "input_to"
+    },
+    {
+      "source_id": "process-electrode-preparation",
+      "target_id": "component-unstructured-cathode",
+      "relation": "produces"
+    },
+    {
+      "source_id": "component-unstructured-cathode",
+      "target_id": "process-laser-structuring",
+      "relation": "input_to"
+    },
+    {
+      "source_id": "equipment-femtosecond-laser",
+      "target_id": "process-laser-structuring",
+      "relation": "used_by"
+    },
+    {
+      "source_id": "process-laser-structuring",
+      "target_id": "component-structured-cathode",
+      "relation": "produces"
+    },
+    {
+      "source_id": "component-structured-cathode",
+      "target_id": "process-cell-assembly",
+      "relation": "input_to"
+    },
+    {
+      "source_id": "process-cell-assembly",
+      "target_id": "component-coin-cell",
+      "relation": "produces"
+    },
+    {
+      "source_id": "component-structured-cathode",
+      "target_id": "measurement-areal-capacity",
+      "relation": "measured_by"
+    },
+    {
+      "source_id": "measurement-areal-capacity",
+      "target_id": "result-areal-capacity",
+      "relation": "reports"
+    },
+    {
+      "source_id": "component-coin-cell",
+      "target_id": "measurement-capacity-retention",
+      "relation": "measured_by"
+    },
+    {
+      "source_id": "measurement-capacity-retention",
+      "target_id": "result-capacity-retention",
+      "relation": "reports"
+    },
+    {
+      "source_id": "result-areal-capacity",
+      "target_id": "target-areal-capacity",
+      "relation": "selected_as"
+    }
+  ]
+}
