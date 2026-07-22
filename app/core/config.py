@@ -42,6 +42,25 @@ class Settings(BaseSettings):
         gt=0,
     )
 
+    llm_provider: str = Field(default="ollama", alias="LLM_PROVIDER")
+    llm_model: str = Field(default="", alias="LLM_MODEL")
+    ollama_base_url: str = Field(
+        default="http://ollama:11434",
+        alias="OLLAMA_BASE_URL",
+    )
+    llm_external_fallback_enabled: bool = Field(
+        default=False,
+        alias="LLM_EXTERNAL_FALLBACK_ENABLED",
+    )
+    llm_timeout_seconds: float = Field(default=180.0, alias="LLM_TIMEOUT_SECONDS", gt=0)
+    llm_health_timeout_seconds: float = Field(
+        default=2.0,
+        alias="LLM_HEALTH_TIMEOUT_SECONDS",
+        gt=0,
+    )
+    llm_max_retries: int = Field(default=2, alias="LLM_MAX_RETRIES", ge=0, le=10)
+    llm_temperature: float = Field(default=0.0, alias="LLM_TEMPERATURE", ge=0, le=2)
+
     openai_api_key: SecretStr | None = Field(default=None, alias="DAPT_OPENAI_API_KEY")
     section_classifier_model: str = Field(
         default="gpt-5.5",

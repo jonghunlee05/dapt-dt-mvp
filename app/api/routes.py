@@ -8,7 +8,7 @@ from app.core.config import Settings, get_settings
 from app.db.session import get_db_session
 from app.schemas.document_ast import DocumentASTResponse, PaperParseResponse
 from app.schemas.experiment_ir import ExperimentIR, ExperimentRecord
-from app.schemas.health import HealthResponse
+from app.schemas.health import HealthResponse, LLMHealthResponse
 from app.schemas.papers import PaperUploadResponse
 from app.schemas.section_classification import SectionClassification
 from app.schemas.version import VersionResponse
@@ -58,6 +58,13 @@ def get_health(
     health_service: Annotated[HealthService, Depends(get_health_service)],
 ) -> HealthResponse:
     return health_service.check()
+
+
+@router.get("/health/llm", response_model=LLMHealthResponse, tags=["system"])
+def get_llm_health(
+    health_service: Annotated[HealthService, Depends(get_health_service)],
+) -> LLMHealthResponse:
+    return health_service.check_llm()
 
 
 @router.get("/version", response_model=VersionResponse, tags=["system"])

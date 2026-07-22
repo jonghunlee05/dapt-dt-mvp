@@ -1,5 +1,21 @@
 name: dapt-dt-mvp
 
+x-ollama-common: &ollama-common
+  image: ollama/ollama:latest
+  restart: unless-stopped
+  volumes:
+    - ollama_models:/root/.ollama
+  networks:
+    default:
+      aliases:
+        - ollama
+  healthcheck:
+    test: ["CMD", "ollama", "list"]
+    interval: 10s
+    timeout: 5s
+    retries: 12
+    start_period: 5s
+
 services:
   api:
     build:
@@ -20,7 +36,7 @@ services:
       redis:
         condition: service_healthy
       minio:
-        condition: service_started
+        condition: service_healthy
       grobid:
         condition: service_started
 
@@ -63,11 +79,17 @@ services:
       - "9011:9001"
     volumes:
       - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   minio-init:
     image: minio/mc:latest
     depends_on:
-      - minio
+      minio:
+        condition: service_healthy
     entrypoint: >
       /bin/sh -c "
       mc alias set local http://minio:9000 minioadmin minioadmin &&
@@ -86,8 +108,28 @@ services:
         soft: 0
         hard: 0
 
+  ollama-cpu:
+    <<: *ollama-common
+    profiles: ["cpu"]
+    ports:
+      - "11434:11434"
+
+  ollama-gpu:
+    <<: *ollama-common
+    profiles: ["gpu"]
+    ports:
+      - "11434:11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: ["gpu"]
+
 volumes:
   docling_cache:
   postgres_data:
   redis_data:
   minio_data:
+  ollama_models:
