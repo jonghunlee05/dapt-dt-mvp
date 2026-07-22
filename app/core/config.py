@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field, SecretStr
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -59,18 +59,25 @@ class Settings(BaseSettings):
         gt=0,
     )
     llm_max_retries: int = Field(default=2, alias="LLM_MAX_RETRIES", ge=0, le=10)
-    llm_temperature: float = Field(default=0.0, alias="LLM_TEMPERATURE", ge=0, le=2)
-
-    openai_api_key: SecretStr | None = Field(default=None, alias="DAPT_OPENAI_API_KEY")
-    section_classifier_model: str = Field(
-        default="gpt-5.5",
-        alias="DAPT_SECTION_CLASSIFIER_MODEL",
+    llm_retry_backoff_seconds: float = Field(
+        default=0.5,
+        alias="LLM_RETRY_BACKOFF_SECONDS",
+        ge=0,
+        le=60,
     )
-    section_classifier_timeout_seconds: float = Field(
+    llm_circuit_failure_threshold: int = Field(
+        default=3,
+        alias="LLM_CIRCUIT_BREAKER_FAILURE_THRESHOLD",
+        ge=1,
+        le=100,
+    )
+    llm_circuit_recovery_seconds: float = Field(
         default=30.0,
-        alias="DAPT_SECTION_CLASSIFIER_TIMEOUT_SECONDS",
+        alias="LLM_CIRCUIT_BREAKER_RECOVERY_SECONDS",
         gt=0,
+        le=3600,
     )
+    llm_temperature: float = Field(default=0.0, alias="LLM_TEMPERATURE", ge=0, le=2)
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 

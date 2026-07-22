@@ -28,7 +28,7 @@ Primary artifacts:
 
 The backend starts with FastAPI, PostgreSQL, Redis, MinIO, Ollama, Alembic, shared configuration,
 request IDs, structured error responses, and health/version endpoints. Ollama is runtime
-infrastructure only in this ticket; DAPT-MVP-029 owns provider adapters and generation calls.
+infrastructure only in this ticket; DAPT-MVP-029 implements provider adapters and generation calls.
 
 Ollama has mutually exclusive `cpu` and `gpu` Compose profiles. Both use the same persistent model
 volume and the `ollama` network alias, so application configuration does not change between
@@ -68,7 +68,7 @@ available on disk, or loaded in memory.
 - `LLM_TEMPERATURE=0`
 
 The default deployment has no mandatory external API credential and cannot silently fall back to
-a hosted provider. Provider execution and fallback enforcement are implemented in DAPT-MVP-029.
+a hosted provider. Provider execution and fallback enforcement are implemented by DAPT-MVP-029.
 
 ## Database Tables
 
