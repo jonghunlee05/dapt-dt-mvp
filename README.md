@@ -4,12 +4,20 @@ Backend and benchmark workspace for the DAPT digital-twin MVP.
 
 ## Local Stack
 
-MVP-003 uses Docker Compose so the backend, database, Redis, and local S3-compatible storage run together without changing your local machine setup.
+MVP-003 uses Docker Compose so the backend, database, Redis, local S3-compatible storage, and
+Ollama runtime run together without external LLM credentials.
 
-Start the stack:
+Start the CPU-only stack:
 
 ```bash
-docker compose up --build
+docker compose --profile cpu up --build
+```
+
+On a supported NVIDIA host, use the GPU profile instead. Do not enable both Ollama profiles at the
+same time because they intentionally share the API port and model volume.
+
+```bash
+docker compose --profile gpu up --build
 ```
 
 Run database migrations:
@@ -21,12 +29,13 @@ docker compose run --rm api alembic upgrade head
 Stop the stack:
 
 ```bash
-docker compose down
+docker compose --profile cpu down
 ```
 
 ## Local URLs
 
 - API health: `http://localhost:8010/health`
+- Local LLM health: `http://localhost:8010/health/llm`
 - API version: `http://localhost:8010/version`
 - Upload paper PDF: `http://localhost:8010/papers/upload`
 - Parse uploaded paper: `http://localhost:8010/papers/{paper_id}/parse`
@@ -38,6 +47,7 @@ docker compose down
 - Swagger UI: `http://localhost:8010/docs`
 - MinIO console: `http://localhost:9011`
 - GROBID API: `http://localhost:8070`
+- Ollama API: `http://localhost:11434`
 
 The Docker services use standard internal ports, but host ports are mapped away from common local development ports:
 
@@ -48,11 +58,33 @@ The Docker services use standard internal ports, but host ports are mapped away 
 - MinIO console: `9011 -> 9001`
 - GROBID API: `8070 -> 8070`
 - GROBID health service: `8071 -> 8071`
+- Ollama API: `11434 -> 11434`
 
 GROBID uses its pinned CRF image for a smaller local footprint. On Apple Silicon, Docker runs
 that amd64 image through emulation. Parsing continues through the local PyMuPDF fallback when
 GROBID or Docling is unavailable. Downloaded Docling models persist in the `docling_cache` Docker
 volume so container restarts do not repeat the first-run model download.
+
+## Local LLM Runtime
+
+Ollama model files persist in the `ollama_models` volume. The final default extraction model will
+be selected by DAPT-MVP-026 benchmark results, so MVP-003 deliberately does not hard-code one.
+Select and install the same model name locally:
+
+```bash
+# Add LLM_MODEL=<benchmark-approved-model> to .env, then run:
+MODEL_NAME=replace-with-approved-model
+docker compose --profile cpu exec ollama-cpu ollama pull "$MODEL_NAME"
+```
+
+For the GPU profile, replace `ollama-cpu` with `ollama-gpu`. Docker Desktop on macOS does not expose
+Apple Metal acceleration to this Linux container, so use the CPU profile for the reproducible
+container stack. CPU inference is supported but will be slower.
+
+`GET /health` reports PostgreSQL, Redis, object-storage, and Ollama runtime readiness.
+`GET /health/llm` separately reports whether the configured model is missing, available on disk,
+or currently loaded. `LLM_EXTERNAL_FALLBACK_ENABLED` defaults to `false`; MVP-003 performs no model
+generation and MVP-029 will add the provider gateway.
 
 ## Checks
 
