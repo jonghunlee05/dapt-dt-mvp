@@ -83,8 +83,26 @@ container stack. CPU inference is supported but will be slower.
 
 `GET /health` reports PostgreSQL, Redis, object-storage, and Ollama runtime readiness.
 `GET /health/llm` separately reports whether the configured model is missing, available on disk,
-or currently loaded. `LLM_EXTERNAL_FALLBACK_ENABLED` defaults to `false`; MVP-003 performs no model
-generation and MVP-029 will add the provider gateway.
+or currently loaded, plus the configured provider's generation capabilities.
+
+MVP-029 routes model work through one provider-neutral gateway. Ollama is the default provider and
+the mock provider is available for deterministic tests. The gateway applies bounded retries,
+exponential backoff, circuit breaking, JSON Schema validation, deterministic structured-output
+repair, and usage/runtime metadata. `LLM_EXTERNAL_FALLBACK_ENABLED` defaults to `false`; external
+providers and fallbacks cannot run silently or while that policy is disabled.
+
+Gateway controls are configured through `.env`:
+
+```text
+LLM_PROVIDER=ollama
+LLM_MODEL=<benchmark-approved-model>
+LLM_TIMEOUT_SECONDS=180
+LLM_MAX_RETRIES=2
+LLM_RETRY_BACKOFF_SECONDS=0.5
+LLM_CIRCUIT_BREAKER_FAILURE_THRESHOLD=3
+LLM_CIRCUIT_BREAKER_RECOVERY_SECONDS=30
+LLM_EXTERNAL_FALLBACK_ENABLED=false
+```
 
 ## Checks
 
@@ -119,9 +137,9 @@ credentials:
 curl -X POST http://localhost:8010/papers/<paper_id>/classify-sections
 ```
 
-To enable GPT-5.5 only for ambiguous headings, create the gitignored `.env` file and set
-`DAPT_OPENAI_API_KEY`. The default model and timeout can be changed with
-`DAPT_SECTION_CLASSIFIER_MODEL` and `DAPT_SECTION_CLASSIFIER_TIMEOUT_SECONDS`.
+When `LLM_MODEL` is configured, only ambiguous headings are sent through the provider gateway for
+local structured classification. Without a configured model, unresolved headings remain visibly
+`ambiguous`; rule-based classification continues to work. No external API key is required.
 
 ## Experiment IR Smoke Test
 

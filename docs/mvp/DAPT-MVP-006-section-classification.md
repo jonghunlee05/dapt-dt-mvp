@@ -1,11 +1,11 @@
 # DAPT-MVP-006 - Extract Methodology, Materials, and Results Sections
 
 Status: ready for review
-Date: 2026-07-11
+Date: 2026-07-22
 Epic: Paper Ingestion
 Priority: P0
 Estimate: 3-5 days
-Depends on: DAPT-MVP-005
+Depends on: DAPT-MVP-005, DAPT-MVP-029
 
 ## Goal
 
@@ -30,10 +30,11 @@ context classifies generic subsections while preserving each subsection as an in
 Parser-contaminated headings can recover embedded numbered headings.
 
 Known irrelevant headings are returned as `unsupported`. Unresolved headings are returned as
-`ambiguous`; they are never silently discarded. When `DAPT_OPENAI_API_KEY` is configured, only
-ambiguous headings are sent to the optional GPT-5.5 structured-output adapter. The request contains
-the heading, parent context, and a bounded section excerpt, uses `store: false`, and falls back to
-the visible `ambiguous` result after a timeout, refusal, malformed response, or API failure.
+`ambiguous`; they are never silently discarded. When `LLM_MODEL` is configured, only ambiguous
+headings are sent through the DAPT-MVP-029 provider gateway. The request contains the heading,
+parent context, and a bounded section excerpt. Ollama is the default local provider, structured
+responses are validated with Pydantic, and timeout, malformed-output, or provider failures fall
+back to the visible `ambiguous` result.
 
 Classifications are computed on demand. This ticket does not modify the Document AST, create a
 database record, or add a migration.
@@ -75,7 +76,7 @@ dedicated application UI remains deferred to the later UI ticket.
 - [x] Unsupported and ambiguous sections remain visible in the response.
 - [x] Extracted section text follows the Document AST's ordered `block_ids`.
 - [x] Multiple methodology and supplementary sections remain independent.
-- [x] Optional LLM classification is limited to ambiguous headings and fails visibly.
+- [x] Optional local-model classification is limited to ambiguous headings and fails visibly.
 - [x] The API contract is available through Swagger for inspection.
 
 ## Validation
@@ -86,12 +87,12 @@ provenance, all supported labels, confidence constraints, optional LLM routing a
 error contracts, no persistence, and existing system, upload, and parser behavior.
 
 Repository-wide Ruff lint, ticket-scoped Ruff formatting, Docker Compose validation, a fresh API
-image build with OpenAI 2.45.0, and the DAPT-MVP-002 benchmark validator all pass. The benchmark
-validator confirms 20 local PDFs, 15 supported labels, and 5 intentionally unsupported papers.
+image build, and the DAPT-MVP-002 benchmark validator all pass. The benchmark validator confirms
+20 local PDFs, 15 supported labels, and 5 intentionally unsupported papers.
 
 Live rule-based requests return `200` for both parsed benchmark records. BATT-002 returns 25
 sections: 7 methodology, 1 materials, 12 results, 4 unsupported, and 1 ambiguous parser-noise
 section. BATT-003 returns 13 sections: 2 methodology, 2 materials, 5 results, and 4 unsupported.
-Every returned item contains nonempty section text and a valid page range. The optional GPT-5.5
-path is covered with structured-output test doubles and installed-SDK signature validation; no
-external LLM request was made because no API key was configured.
+Every returned item contains nonempty section text and a valid page range. The optional local-model
+path is covered through the mock provider and gateway structured-output tests; no external LLM
+request is required or enabled.

@@ -26,6 +26,13 @@ class LLMModelHealth(BaseModel):
     error: str | None = None
 
 
+class LLMCapabilitiesHealth(BaseModel):
+    text_generation: bool
+    structured_generation: bool
+    json_schema: bool
+    usage_metadata: bool
+
+
 class LLMHealthResponse(BaseModel):
     status: str = Field(description="Overall configured LLM readiness status.")
     provider: str
@@ -33,3 +40,4 @@ class LLMHealthResponse(BaseModel):
     runtime: DependencyHealth
     runtime_version: str | None = None
     model: LLMModelHealth
+    capabilities: LLMCapabilitiesHealth | None = None

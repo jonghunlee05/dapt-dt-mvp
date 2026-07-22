@@ -48,6 +48,8 @@ def test_local_llm_settings_are_safe_by_default() -> None:
     assert Settings.model_fields["llm_model"].default == ""
     assert Settings.model_fields["ollama_base_url"].default == "http://ollama:11434"
     assert Settings.model_fields["llm_external_fallback_enabled"].default is False
+    assert Settings.model_fields["llm_max_retries"].default == 2
+    assert Settings.model_fields["llm_circuit_failure_threshold"].default == 3
 
 
 @pytest.mark.parametrize(
@@ -117,7 +119,7 @@ def test_llm_health_exposes_runtime_unavailable() -> None:
     client.close()
 
 
-def test_llm_health_defers_non_ollama_providers_to_gateway_ticket() -> None:
+def test_llm_health_exposes_unsupported_provider() -> None:
     service = HealthService(_settings(provider="hosted-reference"))
 
     result = service.check_llm()

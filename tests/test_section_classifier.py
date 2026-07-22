@@ -1,17 +1,18 @@
 import uuid
-from types import SimpleNamespace
 
 import pytest
 from fastapi import HTTPException
 
 from app.classifiers.sections import (
+    GatewaySectionClassifier,
     LLMSectionDecision,
-    OpenAISectionClassifier,
     SectionClassifier,
 )
 from app.core.config import Settings
 from app.db.models import DocumentAST as DocumentASTRecord
 from app.db.models import Paper
+from app.llm.gateway import LLMGateway
+from app.llm.providers import MockLLMProvider
 from app.schemas.document_ast import (
     BlockKind,
     DocumentAST,
@@ -323,30 +324,17 @@ def test_llm_failure_or_invalid_output_remains_ambiguous(llm: StubLLMClassifier)
     assert "failed" in result.reason
 
 
-class FakeResponses:
-    def __init__(self) -> None:
-        self.kwargs: dict | None = None
-
-    def parse(self, **kwargs: object) -> object:
-        self.kwargs = kwargs
-        return SimpleNamespace(
-            output_parsed={
+def test_gateway_adapter_requests_provider_independent_structured_output() -> None:
+    provider = MockLLMProvider(
+        [
+            """{
                 "label": "results",
                 "confidence": 0.91,
-                "reason": "The section reports measured capacity.",
-            }
-        )
-
-
-def test_openai_adapter_requests_structured_output_without_storage() -> None:
-    responses = FakeResponses()
-    client = SimpleNamespace(responses=responses)
-    classifier = OpenAISectionClassifier(
-        api_key="test-key",
-        model="gpt-5.5",
-        timeout_seconds=5,
-        client=client,
+                "reason": "The section reports measured capacity."
+            }"""
+        ]
     )
+    classifier = GatewaySectionClassifier(LLMGateway(provider, max_retries=0))
 
     decision = classifier.classify(
         heading="Performance Evaluation",
@@ -355,23 +343,15 @@ def test_openai_adapter_requests_structured_output_without_storage() -> None:
     )
 
     assert decision.label == SectionLabel.RESULTS
-    assert responses.kwargs["model"] == "gpt-5.5"
-    assert responses.kwargs["store"] is False
-    assert responses.kwargs["text_format"] is LLMSectionDecision
+    assert len(provider.requests) == 1
+    assert provider.requests[0].response_schema == LLMSectionDecision.model_json_schema()
+    assert "measured capacity" in provider.requests[0].messages[1].content
 
 
-class RefusalResponses:
-    def parse(self, **kwargs: object) -> object:
-        return SimpleNamespace(output_parsed=None)
-
-
-def test_openai_refusal_remains_visible_as_ambiguous() -> None:
+def test_invalid_gateway_output_remains_visible_as_ambiguous() -> None:
     classifier = SectionClassifier(
-        llm_classifier=OpenAISectionClassifier(
-            api_key="test-key",
-            model="gpt-5.5",
-            timeout_seconds=5,
-            client=SimpleNamespace(responses=RefusalResponses()),
+        llm_classifier=GatewaySectionClassifier(
+            LLMGateway(MockLLMProvider(["not-json"]), max_retries=0)
         )
     )
 
@@ -442,11 +422,11 @@ def test_service_classifies_latest_parsed_document_without_persistence() -> None
     assert record.ast_json.get("section_classifications") is None
 
 
-def test_service_without_openai_credentials_retains_ambiguous_label() -> None:
+def test_service_without_configured_local_model_retains_ambiguous_label() -> None:
     paper = make_paper()
     record = make_record(paper, make_document([("A Novel Protocol Overview", 2)]))
     service = SectionClassifierService(
-        Settings(DAPT_OPENAI_API_KEY=""),
+        Settings(_env_file=None, LLM_MODEL=""),
         FakeDbSession(paper, record),
     )
 

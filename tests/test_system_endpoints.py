@@ -5,6 +5,7 @@ from app.main import create_app
 from app.schemas.health import (
     DependencyHealth,
     HealthResponse,
+    LLMCapabilitiesHealth,
     LLMHealthResponse,
     LLMModelHealth,
 )
@@ -35,6 +36,12 @@ class StubHealthService:
                 status="loaded",
                 available=True,
                 loaded=True,
+            ),
+            capabilities=LLMCapabilitiesHealth(
+                text_generation=True,
+                structured_generation=True,
+                json_schema=True,
+                usage_metadata=True,
             ),
         )
 
@@ -80,6 +87,12 @@ def test_llm_health_distinguishes_runtime_and_model_readiness() -> None:
             "available": True,
             "loaded": True,
             "error": None,
+        },
+        "capabilities": {
+            "text_generation": True,
+            "structured_generation": True,
+            "json_schema": True,
+            "usage_metadata": True,
         },
     }
 

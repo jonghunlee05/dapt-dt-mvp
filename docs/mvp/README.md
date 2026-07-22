@@ -13,6 +13,7 @@ This folder contains implementation-facing MVP decisions, demo scripts, and acce
 | DAPT-MVP-005 | [PDF to Document AST](./DAPT-MVP-005-document-ast.md) | Ready for review |
 | DAPT-MVP-006 | [Section Classification](./DAPT-MVP-006-section-classification.md) | Ready for review |
 | DAPT-MVP-007 | [Experiment Intermediate Representation](./DAPT-MVP-007-experiment-ir.md) | Ready for review |
+| DAPT-MVP-029 | [Local LLM Runtime and Provider Gateway](./DAPT-MVP-029-provider-gateway.md) | Ready for review |
 
 ## Current MVP Scope
 

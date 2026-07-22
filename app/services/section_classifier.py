@@ -1,3 +1,4 @@
+import logging
 import uuid
 
 from fastapi import HTTPException, status
@@ -5,13 +6,18 @@ from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.classifiers.sections import OpenAISectionClassifier, SectionClassifier
+from app.classifiers.sections import GatewaySectionClassifier, SectionClassifier
 from app.core.config import Settings
 from app.db.models import DocumentAST as DocumentASTRecord
 from app.db.models import Paper
 from app.schemas.document_ast import DocumentAST
 from app.schemas.section_classification import SectionClassification
+from app.llm.errors import LLMError
+from app.llm.factory import create_llm_gateway
 from app.services.papers import PaperParseStatus
+
+
+logger = logging.getLogger(__name__)
 
 
 class SectionClassifierService:
@@ -60,16 +66,11 @@ class SectionClassifierService:
 
 
 def _build_classifier(settings: Settings) -> SectionClassifier:
-    api_key = (
-        settings.openai_api_key.get_secret_value().strip()
-        if settings.openai_api_key is not None
-        else ""
-    )
-    llm_classifier = None
-    if api_key:
-        llm_classifier = OpenAISectionClassifier(
-            api_key=api_key,
-            model=settings.section_classifier_model,
-            timeout_seconds=settings.section_classifier_timeout_seconds,
-        )
-    return SectionClassifier(llm_classifier=llm_classifier)
+    if not settings.llm_model.strip():
+        return SectionClassifier()
+    try:
+        gateway = create_llm_gateway(settings)
+    except LLMError as exc:
+        logger.warning("LLM section classifier is unavailable: %s", exc)
+        return SectionClassifier()
+    return SectionClassifier(llm_classifier=GatewaySectionClassifier(gateway))
